@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CampusConnect</string>
+    <string name="welcome_message">Welcome to CampusConnect</string>
+    <string name="tagline">Connect with your campus easily.</string>
+</resources>
