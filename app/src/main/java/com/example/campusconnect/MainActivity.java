@@ -1,34 +1,50 @@
 package com.example.campusconnect;
 
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.widget.TextView;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+
+import com.example.campusconnect.fragments.DepartmentsFragment;
+import com.example.campusconnect.fragments.ContactFragment;
 
 public class MainActivity extends AppCompatActivity {
+
+    BottomNavigationView bottomNavigation;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-        TextView welcomeText = new TextView(this);
-        welcomeText.setText("Welcome to CampusConnect");
-        welcomeText.setTextSize(24);
-        welcomeText.setPadding(30, 100, 30, 30);
+        bottomNavigation = findViewById(R.id.bottom_navigation);
 
-        setContentView(welcomeText);
-
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle("CampusConnect");
+        if (savedInstanceState == null) {
+            loadFragment(new HomeFragment());
         }
+
+        bottomNavigation.setOnItemSelectedListener(item -> {
+            Fragment selectedFragment;
+
+            int id = item.getItemId();
+
+            if (id == R.id.nav_home) {
+                selectedFragment = new HomeFragment();
+            } else if (id == R.id.nav_departments) {
+                selectedFragment = new DepartmentsFragment();
+            } else {
+                selectedFragment = new ContactFragment();
+            }
+
+            loadFragment(selectedFragment);
+            return true;
+        });
     }
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        menu.add("Home");
-        menu.add("About");
-        menu.add("Departments");
-        return true;
+    private void loadFragment(Fragment fragment) {
+        getSupportFragmentManager()
+            .beginTransaction()
+            .replace(R.id.fragment_container, fragment)
+            .commit();
     }
 }
