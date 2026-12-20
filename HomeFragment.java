@@ -1,4 +1,4 @@
-package com.example.campusconnect;
+package com.example.campusconnect.fragments; 
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
