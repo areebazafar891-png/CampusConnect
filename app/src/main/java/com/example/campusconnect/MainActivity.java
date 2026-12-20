@@ -7,7 +7,7 @@ import androidx.fragment.app.Fragment;
 
 import com.example.campusconnect.fragments.DepartmentsFragment;
 import com.example.campusconnect.fragments.ContactFragment;
-
+import com.example.campusconnect.fragments.HomeFragment;
 public class MainActivity extends AppCompatActivity {
 
     BottomNavigationView bottomNavigation;
